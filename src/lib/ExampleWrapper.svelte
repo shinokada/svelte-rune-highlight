@@ -1,7 +1,7 @@
 <script lang="ts">
   import './styles.css';
   import { DEV } from 'esm-env';
-  import { HighlightCompo } from '$lib';
+  import { HighlightCompo } from '#lib';
   import { codewrapper } from './theme';
   import type { ExampleWrapperProps } from './types';
 

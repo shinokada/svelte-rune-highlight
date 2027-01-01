@@ -52,7 +52,7 @@ open coverage/index.html
 ```typescript
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/svelte';
-import HighlightCompo from '$lib/HighlightCompo.svelte';
+import HighlightCompo from '#lib/HighlightCompo.svelte';
 
 describe('HighlightCompo', () => {
   it('should copy code to clipboard', async () => {
@@ -71,11 +71,11 @@ describe('HighlightCompo', () => {
 
 ```typescript
 import { describe, it, expect } from 'vitest';
-import { replaceLibImport } from '$lib';
+import { replaceLibImport } from '#lib';
 
 describe('replaceLibImport', () => {
   it('should replace $lib imports', () => {
-    const input = "import { X } from '$lib';";
+    const input = "import { X } from '#lib';";
     const output = replaceLibImport(input, 'my-lib');
     expect(output).toBe("import { X } from 'my-lib';");
   });

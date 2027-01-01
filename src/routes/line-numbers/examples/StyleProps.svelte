@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HighlightAuto } from '$lib';
+  import { HighlightAuto } from '#lib';
   const code = `// language tag
 --langtag-top = 0: Top position of the langtag
 --langtag-right = 0: Right position of the langtag

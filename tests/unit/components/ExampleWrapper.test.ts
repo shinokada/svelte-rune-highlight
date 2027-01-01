@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
-import ExampleWrapper from '$lib/ExampleWrapper.svelte';
+import ExampleWrapper from '#lib/ExampleWrapper.svelte';
 import type { Component } from 'svelte';
 
 // Mock esm-env to control DEV constant
@@ -205,7 +205,7 @@ describe('ExampleWrapper', () => {
     });
 
     it('should pass replaceLib prop to HighlightCompo', () => {
-      const codeWithImport = "import { Component } from '$lib';";
+      const codeWithImport = "import { Component } from '#lib';";
       const { container } = render(ExampleWrapper, {
         props: {
           code: codeWithImport,

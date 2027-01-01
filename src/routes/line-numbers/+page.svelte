@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ExampleWrapper, transformComponents, transformModules } from '$lib';
+  import { ExampleWrapper, transformComponents, transformModules } from '#lib';
   import type { Component } from 'svelte';
   import { P } from 'flowbite-svelte';
   import { H1, H2 } from '../utils';

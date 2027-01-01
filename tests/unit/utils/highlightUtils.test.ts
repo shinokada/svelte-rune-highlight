@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { HIGHLIGHT_CONSTANTS, createHighlightedLinesSet, calculateLineNumberWidth, escapeHtml, replaceLibImport } from '$lib/highlightUtils';
+import { HIGHLIGHT_CONSTANTS, createHighlightedLinesSet, calculateLineNumberWidth, escapeHtml, replaceLibImport } from '#lib/highlightUtils.js';
 
 describe('highlightUtils', () => {
   describe('HIGHLIGHT_CONSTANTS', () => {
@@ -134,33 +134,33 @@ describe('highlightUtils', () => {
 
   describe('replaceLibImport', () => {
     it('should replace $lib with default library name', () => {
-      const input = "import { Component } from '$lib';";
+      const input = "import { Component } from '#lib';";
       const expected = "import { Component } from 'svelte-rune-highlight';";
       expect(replaceLibImport(input)).toBe(expected);
     });
 
     it('should replace $lib with custom library name', () => {
-      const input = "import { Component } from '$lib';";
+      const input = "import { Component } from '#lib';";
       const expected = "import { Component } from 'my-custom-lib';";
       expect(replaceLibImport(input, 'my-custom-lib')).toBe(expected);
     });
 
     it('should handle $lib with subpaths', () => {
-      const input = "import { Component } from '$lib/components';";
+      const input = "import { Component } from '#lib/components';";
       const expected = "import { Component } from 'svelte-rune-highlight/components';";
       expect(replaceLibImport(input)).toBe(expected);
     });
 
     it('should handle double quotes', () => {
-      const input = 'import { Component } from "$lib";';
+      const input = 'import { Component } from "#lib";';
       const expected = 'import { Component } from "svelte-rune-highlight";';
       expect(replaceLibImport(input)).toBe(expected);
     });
 
     it('should handle multiple imports', () => {
-      const input = `import { A } from '$lib';
-import { B } from '$lib/components';
-import { C } from '$lib/utils';`;
+      const input = `import { A } from '#lib';
+import { B } from '#lib/components';
+import { C } from '#lib/utils';`;
       const expected = `import { A } from 'svelte-rune-highlight';
 import { B } from 'svelte-rune-highlight/components';
 import { C } from 'svelte-rune-highlight/utils';`;

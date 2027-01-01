@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/svelte';
-import HighlightCompo from '$lib/HighlightCompo.svelte';
+import HighlightCompo from '#lib/HighlightCompo.svelte';
 
 // Mock esm-env to control DEV constant
 vi.mock('esm-env', () => ({
@@ -257,22 +257,22 @@ describe('HighlightCompo', () => {
 
   describe('Library Replacement', () => {
     it('should replace $lib imports when replaceLib is provided', () => {
-      const codeWithImport = "import { Component } from '$lib';";
+      const codeWithImport = "import { Component } from '#lib';";
       render(HighlightCompo, {
         props: { code: codeWithImport, lang: 'javascript', replaceLib: 'my-lib' }
       });
 
       expect(document.body.textContent).toContain('my-lib');
-      expect(document.body.textContent).not.toContain('$lib');
+      expect(document.body.textContent).not.toContain('#lib');
     });
 
     it('should not replace imports when replaceLib is false', () => {
-      const codeWithImport = "import { Component } from '$lib';";
+      const codeWithImport = "import { Component } from '#lib';";
       render(HighlightCompo, {
         props: { code: codeWithImport, lang: 'javascript', replaceLib: false }
       });
 
-      expect(document.body.textContent).toContain('$lib');
+      expect(document.body.textContent).toContain('#lib');
     });
   });
 

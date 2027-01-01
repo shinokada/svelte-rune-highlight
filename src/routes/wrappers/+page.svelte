@@ -1,6 +1,6 @@
 <script lang="ts">
   import MyExampleWrapper from '../utils/MyExampleWrapper.svelte';
-  import { ExampleWrapper, HighlightSvelte } from '$lib';
+  import { ExampleWrapper, HighlightSvelte } from '#lib';
   import { H1, H2 } from '../utils';
   import { P } from 'flowbite-svelte';
   import SampleCode from '../examples/svelteCode.svelte';

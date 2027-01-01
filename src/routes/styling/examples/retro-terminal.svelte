@@ -1,5 +1,5 @@
 <script>
-  import { HighlightCompo } from '$lib';
+  import { HighlightCompo } from '#lib';
 
   const code = `function fibonacci(n) {
   if (n <= 1) return n;

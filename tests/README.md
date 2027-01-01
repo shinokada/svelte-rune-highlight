@@ -56,7 +56,7 @@ Component tests use `@testing-library/svelte` for rendering and querying compone
 
 ```typescript
 import { render, screen, fireEvent } from '@testing-library/svelte';
-import MyComponent from '$lib/MyComponent.svelte';
+import MyComponent from '#lib/MyComponent.svelte';
 
 describe('MyComponent', () => {
   it('should render correctly', () => {
@@ -71,7 +71,7 @@ describe('MyComponent', () => {
 Utility function tests are straightforward:
 
 ```typescript
-import { myUtilFunction } from '$lib/utils';
+import { myUtilFunction } from '#lib/utils';
 
 describe('myUtilFunction', () => {
   it('should process input correctly', () => {

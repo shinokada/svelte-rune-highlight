@@ -109,5 +109,9 @@
   "dependencies": {
     "esm-env": "^1.2.2",
     "highlight.js": "^11.13.0"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

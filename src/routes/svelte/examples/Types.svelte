@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HighlightAuto } from '$lib';
+  import { HighlightAuto } from '#lib';
   const code = `code?: string;
 langtag?: boolean;
 numberLine?: boolean;

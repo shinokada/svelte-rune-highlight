@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ExampleWrapper, transformComponents, transformModules } from '$lib';
+  import { ExampleWrapper, transformComponents, transformModules } from '#lib';
   import type { Component } from 'svelte';
   import { P, List, Li, Table, TableHead, TableHeadCell, TableBody, TableBodyRow, TableBodyCell, A } from 'flowbite-svelte';
   import { H1, H2, H3 } from '../utils';

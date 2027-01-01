@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { HighlightAuto } from '$lib';
+  import { HighlightAuto } from '#lib';
   const code = `export type UserRole = 'admin' | 'editor' | 'viewer';
 
 export interface User {

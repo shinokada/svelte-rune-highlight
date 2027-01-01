@@ -1,7 +1,7 @@
 <script lang="ts">
   import './styles.css';
   import { DEV } from 'esm-env';
-  import { HighlightSvelte, Highlight, copyToClipboard, replaceLibImport, languages } from '$lib';
+  import { HighlightSvelte, Highlight, copyToClipboard, replaceLibImport, languages } from '#lib';
   import { highlightcompo } from './theme';
   import { onDestroy } from 'svelte';
   import type { HighlightCompoProps } from './types';

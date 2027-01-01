@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { copyToClipboard } from '$lib';
+import { copyToClipboard } from '#lib';
 
 describe('copyToClipboard', () => {
   beforeEach(() => {
