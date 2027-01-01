@@ -1,5 +1,13 @@
 # svelte-rune-highlight
 
+## 0.13.0
+
+### Minor Changes
+
+- Requires Svelte ^5.29.0.
+  replaceLibImport now handles #lib as well as $lib.
+  Replaced deprecated class: directives, {@const} and use: actions.
+
 ## 0.12.1
 
 ### Patch Changes
