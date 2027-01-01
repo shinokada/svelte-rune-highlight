@@ -17,23 +17,22 @@
 </script>
 
 <table>
-  <tbody class:hljs={true}>
-    {#each lines as line, i (i + startingLineNumber)}
-      {@const lineNumber = i + startingLineNumber}
+  <tbody class="hljs">
+    {#each lines.map((line, i) => [i + startingLineNumber, line] as const) as [lineNumber, line] (lineNumber)}
       <tr>
-        <td class:hljs={true} class:hideBorder style:position style:left="0" style:text-align="right" style:user-select="none" style:width={width + 'px'} style:background-color={backgroundColor}>
+        <td class={['hljs', { hideBorder }]} style:position style:left="0" style:text-align="right" style:user-select="none" style:width={width + 'px'} style:background-color={backgroundColor}>
           <code style:color="var(--line-number-color, currentColor)">
             {lineNumber}
           </code>
           {#if highlightedLines.has(lineNumber)}
-            <div class:line-background={true} style:background={`var(--highlighted-background, ${highlightedBackground})`}></div>
+            <div class="line-background" style:background={`var(--highlighted-background, ${highlightedBackground})`}></div>
           {/if}
         </td>
         <td>
           <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-          <pre class:wrapLines><code>{@html line || '\n'}</code></pre>
+          <pre class={{ wrapLines }}><code>{@html line || '\n'}</code></pre>
           {#if highlightedLines.has(lineNumber)}
-            <div class:line-background={true} style:background={`var(--highlighted-background, ${highlightedBackground})`}></div>
+            <div class="line-background" style:background={`var(--highlighted-background, ${highlightedBackground})`}></div>
           {/if}
         </td>
       </tr>

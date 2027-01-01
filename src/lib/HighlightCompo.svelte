@@ -47,7 +47,7 @@
     };
 
     // Initial check with RAF to ensure layout is complete
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       updateOverflowState();
     });
 
@@ -58,13 +58,9 @@
 
     resizeObserver.observe(el);
 
-    return {
-      update() {
-        updateOverflowState();
-      },
-      destroy() {
-        resizeObserver.disconnect();
-      }
+    return () => {
+      cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
     };
   };
 
@@ -129,17 +125,14 @@
   </div>
 {:else}
   <div class={base}>
-    <div class={contentClass} style="overflow-y: auto; {!expand ? 'max-height: 288px;' : ''} {showExpandButton ? 'padding-bottom: 2.5rem;' : ''}" tabindex="-1" use:checkOverflow>
+    <div class={contentClass} style="overflow-y: auto; {!expand ? 'max-height: 288px;' : ''} {showExpandButton ? 'padding-bottom: 2.5rem;' : ''}" tabindex="-1" {@attach checkOverflow}>
       <!-- Copy Button -->
       {#if displayCode && showCopy}
         <button
           onclick={handleCopyClick}
           type="button"
           aria-label={copyStatus === 'success' ? 'Code copied to clipboard' : 'Copy code to clipboard'}
-          class="hlc-copy-button"
-          class:hlc-copy-success={buttonStyles.success}
-          class:hlc-copy-error={buttonStyles.error}
-          class:hlc-copy-idle={buttonStyles.idle}
+          class={['hlc-copy-button', { 'hlc-copy-success': buttonStyles.success, 'hlc-copy-error': buttonStyles.error, 'hlc-copy-idle': buttonStyles.idle }]}
         >
           {#if copyStatus === 'success'}
             ✓ Copied!

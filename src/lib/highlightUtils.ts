@@ -46,15 +46,16 @@ export function escapeHtml(str: string): string {
 }
 
 /**
- * Replaces $lib imports with the specified library name
+ * Replaces $lib and #lib imports with the specified library name
  */
 export function replaceLibImport(componentString: string | undefined, libraryName: string = 'svelte-rune-highlight'): string {
   if (typeof componentString !== 'string') {
     return '';
   }
 
-  // Handle $lib and optional subpaths, both quote styles
-  return componentString
-    .replace(/from '\$lib(\/[^']*)?'/g, (_m, subpath = '') => `from '${libraryName}${subpath}'`)
-    .replace(/from "\$lib(\/[^"]*)?"/g, (_m, subpath = '') => `from "${libraryName}${subpath}"`);
+  // Handle $lib or #lib with optional subpaths, both quote styles
+  return componentString.replace(/from (['"])[$#]lib(\/[^'"]*)?\1/g, (_m, quote: string, subpath: string = '') => {
+    const path = subpath.replace(/^\/index(\.[jt]s)?$/, '');
+    return `from ${quote}${libraryName}${path}${quote}`;
+  });
 }

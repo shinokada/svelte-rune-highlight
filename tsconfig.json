@@ -5,7 +5,7 @@
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["$app/types", "vitest/globals", "@testing-library/jest-dom", "vite/client", "node"]
+    "types": ["$app/types", "vitest/globals", "@testing-library/jest-dom/vitest", "vite/client", "node"]
   },
   "include": ["src", "vite.config.ts", "playwright.config.ts", "tests"]
 }
