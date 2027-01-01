@@ -101,10 +101,10 @@
 
 <div class="space-y-8">
   <H1>HighlightAuto Component</H1>
-  <P
-    >HighlightAuto automatically detects the programming language of the provided code using Highlight.js and applies syntax highlighting. Optionally, it can display a language tag overlay showing the
-    detected language.</P
-  >
+  <P>
+    HighlightAuto automatically detects the programming language of the provided code using Highlight.js and applies syntax highlighting. Optionally, it can display a language tag overlay showing the
+    detected language.
+  </P>
   <div class="mt-8 rounded-lg border border-green-200 bg-green-50 p-6 pt-0 dark:border-green-800 dark:bg-green-950">
     <H2>Key Features</H2>
     <List class="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-300">

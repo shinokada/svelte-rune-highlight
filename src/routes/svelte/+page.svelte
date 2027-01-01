@@ -95,10 +95,10 @@
 
 <div class="space-y-8">
   <H1>HighlightSvelte Component</H1>
-  <P
-    >Specialized syntax highlighting for Svelte code using XML, JavaScript, and CSS parsers. Intelligently detects the best highlighting approach based on relevance scores. Features line numbers,
-    language tags, and line highlighting.</P
-  >
+  <P>
+    Specialized syntax highlighting for Svelte code using XML, JavaScript, and CSS parsers. Intelligently detects the best highlighting approach based on relevance scores. Features line numbers,
+    language tags, and line highlighting.
+  </P>
   <div class="mt-8 rounded-lg border border-purple-200 bg-purple-50 p-6 pt-0 dark:border-purple-800 dark:bg-purple-950">
     <H2>Key Features</H2>
     <List class="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-300">

@@ -101,10 +101,10 @@
 
 <div class="space-y-8">
   <H1>Highlight Component</H1>
-  <P
-    >A flexible syntax highlighting component with line numbers, language tags, line highlighting, and customizable styling. Supports sticky positioning, custom backgrounds, and advanced features like
-    highlighting specific lines or ranges.</P
-  >
+  <P>
+    A flexible syntax highlighting component with line numbers, language tags, line highlighting, and customizable styling. Supports sticky positioning, custom backgrounds, and advanced features like
+    highlighting specific lines or ranges.
+  </P>
 
   <div class="mt-8 rounded-lg border border-orange-200 bg-orange-50 p-6 pt-0 dark:border-orange-800 dark:bg-orange-950">
     <H2>Key Features</H2>
